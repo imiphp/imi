@@ -47,7 +47,7 @@ RUN pecl install redis && docker-php-ext-enable redis
 RUN pecl install event && docker-php-ext-enable event
 
 # 安装 Composer，如果不需要可以注释
-RUN curl -o /usr/bin/composer https://getcomposer.org/composer.phar && chmod +x /usr/bin/composer
+RUN curl --compressed -o /usr/bin/composer https://getcomposer.org/composer.phar && chmod +x /usr/bin/composer
 ```
 
 ## php-fpm 模式
@@ -69,5 +69,5 @@ RUN docker-php-ext-install mysqli pdo_mysql > /dev/null
 RUN pecl install redis && docker-php-ext-enable redis
 
 # 安装 Composer，如果不需要可以注释
-RUN curl -o /usr/bin/composer https://getcomposer.org/composer.phar && chmod +x /usr/bin/composer
+RUN curl --compressed -o /usr/bin/composer https://getcomposer.org/composer.phar && chmod +x /usr/bin/composer
 ```
