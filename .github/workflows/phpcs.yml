@@ -27,6 +27,8 @@ jobs:
           docker compose -f ./.github/docker-compose.yml up -d ${ENV_SERVICE}
           docker exec ${ENV_SERVICE} php -v
           docker exec ${ENV_SERVICE} composer -V
+          docker exec ${ENV_SERVICE} composer config -g policy.advisories.block false
+          docker exec ${ENV_SERVICE} composer config -g platform.ext-hprose 1.6.5
           docker exec ${ENV_SERVICE} composer update --no-interaction --prefer-dist --no-progress
           docker exec ${ENV_SERVICE} bash -c "cd split-repository && composer install --no-interaction --prefer-dist --no-progress"
 

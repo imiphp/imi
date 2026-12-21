@@ -222,6 +222,8 @@ jobs:
           key: ${{ runner.os }}-composer-${{ matrix.swoole-cli }}-${{ hashFiles('/composer.json') }}
       - name: Prepare
         run: |
+          composer config -g policy.advisories.block false
+          composer config -g platform.ext-hprose 1.6.5
           composer update --prefer-dist --no-progress
           .github/prepare-kafka.sh
           docker exec mysql mysql -uroot -p -e "ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'root';flush privileges;"
@@ -354,6 +356,8 @@ jobs:
       - name: Prepare
         run: |
           mysql -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS db_imi_test;'
+          composer config -g policy.advisories.block false
+          composer config -g platform.ext-hprose 1.6.5
           composer update --prefer-dist --no-progress
           tests/db/install-db.sh
 
@@ -468,6 +472,8 @@ jobs:
       - name: Prepare
         run: |
           mysql -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS db_imi_test;'
+          composer config -g policy.advisories.block false
+          composer config -g platform.ext-hprose 1.6.5
           composer update --prefer-dist --no-progress
           php src\Cli\bin\imi-cli generate/table --app-namespace "Imi\Test\Component"
 

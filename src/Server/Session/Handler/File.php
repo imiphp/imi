@@ -85,6 +85,7 @@ class File extends Base
      */
     public function getFileName(string $sessionId): string
     {
-        return FileUtil::path($this->savePath, $sessionId . '.session');
+        // 兜底防护：即使绕过 SessionManager 校验，也不允许 session id 带目录
+        return FileUtil::path($this->savePath, basename($sessionId) . '.session');
     }
 }

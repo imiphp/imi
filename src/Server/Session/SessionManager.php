@@ -17,6 +17,11 @@ use Imi\Util\Random;
 class SessionManager
 {
     /**
+     * 合法 session id 格式：与 createSessionId() 生成的 32 位十六进制字符串一致.
+     */
+    public const SESSION_ID_PATTERN = '/^[a-f0-9]{32}$/';
+
+    /**
      * Session配置.
      *
      * @ServerInject("SessionConfig")
@@ -67,6 +72,14 @@ class SessionManager
     }
 
     /**
+     * 校验 session id 是否合法.
+     */
+    public static function isValidSessionId(?string $sessionId): bool
+    {
+        return null !== $sessionId && 1 === preg_match(self::SESSION_ID_PATTERN, $sessionId);
+    }
+
+    /**
      * 开启session.
      */
     public function start(?string $sessionId = null): void
@@ -76,7 +89,12 @@ class SessionManager
             throw new \RuntimeException('Session can not repeated start');
         }
         $this->handler = $handler = RequestContext::getServerBean($this->handlerClass);
-        $this->isNewSession = $isNewSession = (null === $sessionId || '' === $sessionId);
+        // 非法 session id 一律按新会话处理，避免被当作文件路径或存储 key 使用
+        if (!self::isValidSessionId($sessionId))
+        {
+            $sessionId = null;
+        }
+        $this->isNewSession = $isNewSession = (null === $sessionId);
         if ($isNewSession)
         {
             $this->id = $handler->createSessionId();
