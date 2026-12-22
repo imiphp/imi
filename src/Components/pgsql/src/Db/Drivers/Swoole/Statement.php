@@ -70,7 +70,7 @@ class Statement extends PgsqlBaseStatement implements IPgsqlStatement
         {
             /** @var \Swoole\Coroutine\PostgreSQL $pgDb */
             $pgDb = $db->getInstance();
-            if ($result = $pgDb->fetchAll($queryResult, \SW_PGSQL_ASSOC))
+            if ($result = $pgDb->fetchAll($queryResult, SW_PGSQL_ASSOC))
             {
                 $this->result = $result;
             }
@@ -232,7 +232,7 @@ class Statement extends PgsqlBaseStatement implements IPgsqlStatement
             }
         }
         $this->updateLastInsertId();
-        $this->result = $pgDb->fetchAll($queryResult, \SW_PGSQL_ASSOC) ?: [];
+        $this->result = $pgDb->fetchAll($queryResult, SW_PGSQL_ASSOC) ?: [];
 
         return true;
     }
