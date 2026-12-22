@@ -29,9 +29,9 @@ jobs:
           - version: 4.8-php8.1
             postgresql_version: ""
           - version: 4.8-php8.0
-            postgresql_version: "v4.8.0"
+            postgresql_version: "v4.7.2"
           - version: 4.8-php7.4
-            postgresql_version: "v4.8.0"
+            postgresql_version: "v4.7.2"
         roadrunner: [2.7.*]
     env:
       ENV_SERVICE: swoole

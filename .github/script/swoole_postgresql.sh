@@ -11,7 +11,7 @@ fi
 
 mkdir -p ${postgresqlDir}
 
-curl -L -o /tmp/ext-postgresql.tar.gz https://github.com/swoole/ext-postgresql/archive/${postgresqlVer}.tar.gz
+curl -fL --retry 5 -o /tmp/ext-postgresql.tar.gz https://github.com/openswoole/ext-postgresql/archive/${postgresqlVer}.tar.gz
 
 tar -zxvf /tmp/ext-postgresql.tar.gz -C ${postgresqlDir} --strip-components=1
 cd ${postgresqlDir}
