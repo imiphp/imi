@@ -468,7 +468,8 @@ jobs:
       - name: Prepare
         run: |
           mysql -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS db_imi_test;'
-          COMPOSER_NO_SECURITY_BLOCKING=1 composer update --prefer-dist --no-progress
+          $env:COMPOSER_NO_SECURITY_BLOCKING = '1'
+          composer update --prefer-dist --no-progress
           php src\Cli\bin\imi-cli generate/table --app-namespace "Imi\Test\Component"
 
       - name: Install RoadRunner
