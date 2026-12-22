@@ -71,7 +71,7 @@ class SessionSecurityTest extends BaseTest
                 $this->handler = $handler;
             }
 
-            public function getBean(string $name, ...$params): object
+            public function getBean(string $name, string ...$params): object
             {
                 return $this->handler;
             }
