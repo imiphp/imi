@@ -15,7 +15,7 @@ RUN set -eux \
     && (php --ri redis || (pecl install redis && docker-php-ext-enable redis)) \
     && pecl install inotify \
     && docker-php-ext-enable inotify \
-    && if [ "${PHP_VERSION%%.*}" -lt 8 ]; then pecl install event-3.2.0; else pecl install event; fi \
+    && if php -r 'exit(version_compare(PHP_VERSION, "8.1.0", "<") ? 0 : 1);'; then pecl install event-3.2.0; else pecl install event; fi \
     && docker-php-ext-enable --ini-name z-event.ini event \
     && pecl install apcu \
     && docker-php-ext-enable apcu \
