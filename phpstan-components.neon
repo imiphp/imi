@@ -37,6 +37,8 @@ parameters:
         - '#PHPDoc tag @throws with type \S+ is not subtype of Throwable#'
         - '#Constant IMI_PATH not found.#'
         - '#Swoole\\Coroutine\\\S+ not found#'
+        - '#Swoole\\Coroutine\\PostgreSQL#'
+        - '#Constant SW_PGSQL_ASSOC not found\.#'
         -
             message: '#Method \S+ has no return typehint specified.#'
             paths:
