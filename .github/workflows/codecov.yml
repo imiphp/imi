@@ -151,8 +151,6 @@ jobs:
         run: |
           printf "127.0.0.1\tkafka1\n" | sudo tee -a /etc/hosts
           mysql -h 127.0.0.1 -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS db_imi_test;'
-          composer config -g policy.advisories.block false
-          composer config -g platform.ext-hprose 1.6.5
           composer update --prefer-dist --no-progress
           tests/db/install-db.sh
           PGPASSWORD=root psql -h 127.0.0.1 -d db_imi_test -U root -f ./.github/pgsql.sql
@@ -194,8 +192,6 @@ jobs:
           php -m
       - name: Prepare
         run: |
-          composer config -g policy.advisories.block false
-          composer config -g platform.ext-hprose 1.6.5
           composer update --prefer-dist --no-progress
           mkdir -p ./dev/cover
       - name: Download core coverage
