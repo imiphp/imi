@@ -222,7 +222,7 @@ jobs:
           key: ${{ runner.os }}-composer-${{ matrix.swoole-cli }}-${{ hashFiles('/composer.json') }}
       - name: Prepare
         run: |
-          composer update --prefer-dist --no-progress
+          COMPOSER_NO_SECURITY_BLOCKING=1 composer update --prefer-dist --no-progress
           .github/prepare-kafka.sh
           docker exec mysql mysql -uroot -p -e "ALTER USER 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'root';flush privileges;"
           tests/db/install-db.sh
@@ -354,7 +354,7 @@ jobs:
       - name: Prepare
         run: |
           mysql -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS db_imi_test;'
-          composer update --prefer-dist --no-progress
+          COMPOSER_NO_SECURITY_BLOCKING=1 composer update --prefer-dist --no-progress
           tests/db/install-db.sh
 
       - name: Install RoadRunner
@@ -468,7 +468,7 @@ jobs:
       - name: Prepare
         run: |
           mysql -uroot -proot -e 'CREATE DATABASE IF NOT EXISTS db_imi_test;'
-          composer update --prefer-dist --no-progress
+          COMPOSER_NO_SECURITY_BLOCKING=1 composer update --prefer-dist --no-progress
           php src\Cli\bin\imi-cli generate/table --app-namespace "Imi\Test\Component"
 
       - name: Install RoadRunner
