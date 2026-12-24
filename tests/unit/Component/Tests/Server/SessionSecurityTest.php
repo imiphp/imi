@@ -145,4 +145,38 @@ class SessionSecurityTest extends BaseTest
             @rmdir($base);
         }
     }
+
+    public function testCreateSessionIdIsUnpredictable(): void
+    {
+        $handler = new class() extends Base {
+            public function __init(): void
+            {
+            }
+
+            public function read(string $sessionId): string
+            {
+                return '';
+            }
+
+            public function write(string $sessionId, string $sessionData, int $maxLifeTime): void
+            {
+            }
+
+            public function destroy(string $sessionId): void
+            {
+            }
+
+            public function gc(int $maxLifeTime): void
+            {
+            }
+        };
+        $ids = [];
+        for ($i = 0; $i < 100; ++$i)
+        {
+            $id = $handler->createSessionId();
+            $this->assertTrue(SessionManager::isValidSessionId($id));
+            $ids[$id] = true;
+        }
+        $this->assertCount(100, $ids);
+    }
 }

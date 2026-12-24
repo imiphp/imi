@@ -20,19 +20,8 @@ abstract class Base implements ISessionHandler
      */
     private ?IFormat $formatHandler = null;
 
-    /**
-     * 进程ID.
-     */
-    private int $pid = 0;
-
-    /**
-     * 自增值
-     */
-    private int $atomic = 0;
-
     public function __init(): void
     {
-        $this->pid = getmypid();
         $this->formatHandler = RequestContext::getServerBean($this->formatHandlerClass);
     }
 
@@ -41,7 +30,7 @@ abstract class Base implements ISessionHandler
      */
     public function createSessionId(): string
     {
-        return md5($this->pid . '/' . ++$this->atomic . microtime(true));
+        return bin2hex(random_bytes(16));
     }
 
     /**
