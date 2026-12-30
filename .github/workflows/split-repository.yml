@@ -32,7 +32,7 @@ jobs:
       - name: Prepare
         run: |
           cd split-repository
-          composer update --no-interaction --prefer-dist --no-progress
+          COMPOSER_NO_SECURITY_BLOCKING=1 composer update --no-interaction --prefer-dist --no-progress
 
       - name: Split
         if: github.event_name == 'push'
